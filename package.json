@@ -1,0 +1,32 @@
+{
+  "name": "collage-style-video",
+  "version": "1.0.0",
+  "description": "Agente de vídeos em estilo colagem (Remotion)",
+  "main": "index.js",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts CollageDemo out/collage-demo.mp4 --codec=h264 --crf=18",
+    "render:4k": "remotion render src/index.ts CollageDemo out/collage-demo-4k.mp4 --scale=2 --codec=h264 --crf=18",
+    "still": "remotion still src/index.ts CollageDemo out/still.png --frame=40"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/archivo-black": "^5.3.1",
+    "@fontsource/caveat": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/oswald": "^5.3.1",
+    "@fontsource/playfair-display": "^5.3.1",
+    "@fontsource/space-mono": "^5.3.1",
+    "@remotion/cli": "^4.0.550",
+    "@remotion/google-fonts": "^4.0.550",
+    "@remotion/renderer": "^4.0.550",
+    "@types/react": "^19.3.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.550",
+    "typescript": "^7.1.2"
+  }
+}
