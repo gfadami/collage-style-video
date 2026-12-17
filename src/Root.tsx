@@ -7,6 +7,8 @@ import {ScenePop} from './scenes/ScenePop';
 import {TearOut} from './components/TearWipe';
 import {Grain} from './components/Paper';
 import {prog} from './lib/stepped';
+import {RootsPiloto} from './videos/roots/Video';
+import {TOTAL as ROOTS_TOTAL} from './videos/roots/script';
 import {Easing} from 'remotion';
 
 const A = 84, T = 12, B = 96;
@@ -30,5 +32,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="CollageDemo" component={Demo} durationInFrames={A + B} fps={FPS} width={1920} height={1080} />
     <Composition id="Editorial" component={SceneEditorial} durationInFrames={A} fps={FPS} width={1920} height={1080} />
     <Composition id="Pop" component={ScenePop} durationInFrames={B} fps={FPS} width={1920} height={1080} />
+    <Composition id="RootsPiloto" component={RootsPiloto} durationInFrames={ROOTS_TOTAL} fps={FPS} width={1920} height={1080} defaultProps={{captions: true}} />
+    <Composition id="RootsPilotoLimpo" component={RootsPiloto} durationInFrames={ROOTS_TOTAL} fps={FPS} width={1920} height={1080} defaultProps={{captions: false}} />
   </>
 );

@@ -1,7 +1,7 @@
 # collage-style-video — instruções de sistema do agente
 
 > Agente que cria vídeos para o canal dark de música em **estilo colagem animada**, 100% em código (Remotion + React + SVG/CSS).
-> Versão 0.2 · 2026-12-17 · Treino 1: 10 referências analisadas (seção 13).
+> Versão 0.3 · 2026-12-17 · Treino 1: 10 referências analisadas (seção 13) · Teste 1: piloto "Roots", blocos 1 e 2 (seção 15).
 > Código de referência que implementa tudo isto: pasta `src/` deste repositório (demo `CollageDemo`).
 
 ---
@@ -76,6 +76,8 @@ Medições das referências: minzowo = 32% papel claro, 26% vermelho, 16% preto 
 
 **Regras tipográficas**
 - **Efeito "carta de resgate":** uma frase é montada com 2–4 tiras separadas, cada uma com fonte/tamanho/rotação diferentes (±3°). Nunca a frase inteira numa tira só se ela tiver mais de 3 palavras.
+- **Largura das tiras (`<Label>`):** calculada por caractere × tamanho. Fatores medidos nos renders: Anton 0.50 · Oswald (caixa alta + tracking) 0.62 · Space Mono 0.62 · Archivo Black 0.70 · Playfair itálico 0.56 · Caveat 0.45. Se uma palavra aparecer cortada na tira, o fator está errado: corrigir em `Label.tsx`, nunca no texto.
+- Tiras e palavras não podem passar da borda direita da tela (só barras e tiras decorativas sangram). Lembrar que `<Camera>` amplia a cena: deixar ~120 px de folga.
 - Texto nunca flutua solto sobre foto: vai numa **tira de papel** (`<Label>`) ou com contorno de adesivo.
 - Máximo de 7 palavras na tela ao mesmo tempo (exceto modo D, que mostra letras de música).
 - Legenda de fala (narração) fica fora do estilo colagem, em Inter 800, embaixo, apenas se o vídeo tiver legendas embutidas.
@@ -177,16 +179,20 @@ Todo elemento parado treme de leve: ±1,2–2,5 px e ±0,2–0,4°, trocando a c
 | `stripReveal` | Tira rasgada grande desliza e cobre parte da tela | CYM, valuable826 | ✅ `ScenePop` |
 | `rayBurst` | Raios irregulares explodem do centro atrás do título | minzowo, CYM | ✅ `<RayBurst>` |
 | `polaroidStack` | Fotos batem uma sobre a outra, cada uma com rotação nova, a de baixo continua visível | bararasya | ✅ `ScenePop` |
+| `splitTear` | Folha com texto se rasga ao meio na vertical e as metades se afastam girando | piloto Roots | ✅ `SRacha` |
+| `blackout` | Luz pisca em 2s (3 vezes) e apaga; segura preto com texto mínimo | piloto Roots | ✅ `SGerador` |
+| `typewriter` | Data/local digitados 1 caractere a cada 2 quadros, cursor piscando | piloto Roots | ✅ `kit.tsx` |
+| `counterUp` | Número grande contando em 2s até o valor final, em tira de papel | piloto Roots | ✅ `SVendas` |
 | `tapeGrow` | Tira de foto cresce para o lado com a borda rasgada avançando (como fita sendo desenrolada) | nicoabera | ⏳ fazer: `clipPath` com `tornRectPath` cuja largura anima em 2s |
 | `wordByWord` | Palavras da frase entram uma por uma em tiras diferentes | minzowo | ✅ `SceneEditorial` |
 | `silhouetteWindow` | Silhueta chapada (perfil) funciona como janela para outra cena | minzowo, re__source | ⏳ fazer: `clipPath` com path SVG da silhueta |
 | `kaleidoscope` | Imagem espelhada em 6–8 fatias girando | CYM | ⏳ opcional: `<canvas>` com fatias espelhadas |
 | `targetRings` | Anéis concêntricos pulsando sobre um olho/objeto | yegor | ⏳ fazer: círculos SVG com `stroke-dasharray` |
-| `scribble` | Rabisco/traço desenhado à mão aparecendo | bararasya (logo rabiscado), CYM | ⏳ fazer: path com `stroke-dashoffset` em 2s |
-| `labelLeader` | Rótulo com quadradinho vermelho + linha guia apontando para o detalhe | Vox Xi | ⏳ fazer (modo D) |
+| `scribble` | Rabisco/traço desenhado à mão aparecendo (ex.: raízes crescendo) | bararasya, CYM | ✅ `STitulo` (`pathLength=1` + `strokeDashoffset`) |
+| `labelLeader` | Rótulo com quadradinho vermelho + linha guia apontando para o detalhe | Vox Xi | ✅ `<Pin>` em `kit.tsx` |
 | `lyricHighlight` | Palavras de uma letra destacadas com caixas coloridas por som de rima; números de sílaba acima | Vox Rapping | ⏳ fazer (modo D) — muito útil para o canal |
-| `mapRegion` | Mapa com regiões coloridas, círculo tracejado, rótulos | Vox Xi | ⏳ fazer (modo D) |
-| `timeline` | Linha amarela horizontal com o ano em destaque | Vox Rapping | ⏳ fazer (modo D) |
+| `mapRegion` | Mapa com regiões coloridas, círculo tracejado, rótulos | Vox Xi | 🟡 parcial: `<PaperMap>` (Brasil em papel, preenchimento progressivo) + rota tracejada |
+| `timeline` | Linha amarela horizontal com o ano em destaque | Vox Rapping | ✅ `SChaos` |
 
 ---
 
@@ -341,7 +347,26 @@ Método: 1) folha de contato com tempo marcado de cada vídeo; 2) tiras **quadro
 | 2026-12-17 | 0.1 | Rascunho base (`agente-videos-remotion.md`) |
 | 2026-12-17 | 0.2 | Renomeado para `collage-style-video.md`. Análise de 10 referências; 4 modos; tokens medidos; sistema de movimento em 2s; texturas procedurais; transições; arquitetura Remotion validada com render de teste (demo 7,5 s, holds 0.46) |
 
+| 2026-12-17 | 0.3 | Teste 1 (piloto Roots, 1:30): fluxo roteiro → vídeo (seção 15), 7 novas animações no catálogo, fatores de largura das fontes, objetos desenhados para música, mapa do Brasil em papel, versão com legenda + .srt para gravar a narração |
+
 ### Pendências para os próximos treinos
 - Implementar os itens ⏳ do catálogo (seções 6.5 e 7), começando por `lyricHighlight`, `timeline`, `tapeGrow` e `labelLeader`.
 - Definir nome do canal, vinheta e modo principal.
 - Escolher o tema do vídeo piloto.
+
+---
+
+## 15. Do roteiro ao vídeo (fluxo validado no Teste 1)
+
+1. **Ler o roteiro** e separar: narração (texto corrido) × orientações "Na tela". Respeitar todas as orientações de tela e os avisos do roteiro (ex.: não imitar grafismos indígenas, não usar gravações sem licença).
+2. **`src/videos/<slug>/script.ts`:** uma entrada por cena com as falas. Sem narração gravada, a duração de cada fala é **estimada: palavras ÷ 2,3 por segundo** (narração calma), mínimo 1,4 s, pausa de 0,35 s entre falas, tudo arredondado para múltiplos de 2 quadros. `pre`/`post` dão respiro antes/depois (silêncios pedidos no roteiro).
+3. **Quando a narração chegar:** substituir as estimativas pelos tempos reais (do `.srt` da gravação ou de uma transcrição com timestamps). O resto do código não muda: as animações são posicionadas **em relação ao início/fim de cada fala** (`l.from + t * 0.5`), nunca em segundos absolutos.
+4. **Uma cena = um componente** em `scenes.tsx`, recebendo `{s: Scene}`. Cada cena tem 1 ideia visual por fala, entrada em cascata de 2–4 elementos e um "fecho" (a palavra-chave da fala em serifa itálica sobre tira vermelha).
+5. **Transições:** `out: 'tear'` nas viradas de bloco (fim do gancho, vinheta, mudança de assunto). O resto é corte seco. As cenas são empilhadas em ordem reversa para a que sai ficar por cima durante o rasgo.
+6. **Duas composições:** `<Slug>` com legenda (para revisar e para gravar a narração lendo) e `<Slug>Limpo` sem legenda (para montar com a voz). Exportar o `.srt` com os tempos estimados.
+7. **QA rápido:** `node tools/stills.mjs <Composição> out/qa <quadros> 0.5` renderiza um quadro por cena (aos 80% da cena) com um único bundle. Conferir tiras cortadas, textos saindo da tela e sobreposição com a legenda. Depois, render completo e `check_holds.py`.
+8. **Imagens:** não usar imagens buscadas no Google (direitos desconhecidos; fotos de pessoas reais precisam de licença). Sem fotos licenciadas, **desenhar em código** (`props.tsx`): instrumentos, equipamentos, mapas, aldeia esquemática. Fotos licenciadas entram por `tools/cutout.py` → `<Img>` dentro de `<Sticker>`/`<Halftone>`.
+9. **Tempo de render** (2 núcleos, 1080p): ≈ 2,5–3 quadros/s → 1:30 de vídeo leva ~12 min. Retícula (`<Halftone>`) em muitos objetos é o que mais pesa.
+
+### Biblioteca de objetos desenhados (`src/videos/roots/props.tsx`, mover para `components/` quando repetirem)
+Guitarra elétrica · violão · gerador · microfone · alfaia · zabumba · metrônomo · aldeia vista de cima (esquemática) · mapa do Brasil (contorno simplificado, projeção lon/lat) · vinil · fita cassete · polaroid.

@@ -8,7 +8,8 @@ export const Label: React.FC<{
   text: string; seed: string; size?: number; font?: keyof typeof fonts; bg?: string; color?: string;
   x: number; y: number; rot?: number; italic?: boolean; upper?: boolean; padX?: number;
 }> = ({text, seed, size = 72, font = 'block', bg = '#F4F1EA', color = '#121014', x, y, rot, italic, upper, padX = 0.28}) => {
-  const charW = font === 'impact' || font === 'label' ? 0.5 : font === 'mono' ? 0.62 : 0.66;
+  // largura média por caractere (em em) medida nos renders de teste; label inclui o tracking de 0.08em
+  const charW = ({impact: 0.5, label: 0.62, mono: 0.62, block: 0.7, serifItalic: 0.56, hand: 0.45, body: 0.6} as Record<string, number>)[font] ?? 0.66;
   const w = Math.round(text.length * size * charW + size * padX * 2);
   const h = Math.round(size * 1.28);
   const r = rot ?? rrange(seed + 'rot', -3, 3);
